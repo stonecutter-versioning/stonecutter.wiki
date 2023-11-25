@@ -21,7 +21,7 @@ pluginManagement {
 }
 
 plugins {
-	id 'io.shcm.shsupercm.fabric.stonecutter' version '1.5-dev.5'
+	id 'io.shcm.shsupercm.fabric.stonecutter' version '1.5-dev.6' // make sure to check the `latest.version` file in the repo
 }
 
 stonecutter {
