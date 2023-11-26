@@ -3,7 +3,8 @@
 Comment syntax in this fork may not be fully compatible with the original.
 
 ## Expression blocks
-Each expression should start with `/*?` and end with `*/` forming a closed comment. You can have spaces around the condition.
+Each expression should start with `/*?` and end with `*/` forming a closed comment. You can have spaces around the condition.  
+In original Stonecutter expressions must end with `?*/`. In this fork that question mark is not necessary, but if present it will be ignored for compatibility.
 
 ## Conditions
 - Semver: `>1.20`, `=1.19.4`, `~1.17`  
