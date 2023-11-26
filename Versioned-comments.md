@@ -19,7 +19,8 @@ Predictably, always return their corresponding value.
 ## Expression types
 ### Simple
 Applied to the next line of code and doesn't require a closing block.  
-Code can be either on the same or the next line.
+Code can be either on the same or the next line.  
+**Important:** the line of code means a real line, for example a method call with arguments put on separate lines will be treated as a multi-line.
 ```java
 /*? >1.20 */
 func1();
