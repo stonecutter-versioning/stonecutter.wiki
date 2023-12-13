@@ -71,3 +71,39 @@ func2();
 *//*?}*/
 ```
 
+# Custom expressions
+Since version `1.5-dev.15` you can define custom expression parsers for your project. Expressions should be defined in the buildscript and can use variables from it. There are 2 ways of defining an expression. The examples will be given with Architectury loom.
+### Simple
+```kt
+val isForge = loom.isForgeLike
+// addExpression(expr: (String) -> Boolean?)
+stonecutter.addExpression() { loader ->
+  return if (loader == "fabric") {
+    !isForge
+  } else if (loader == "forge") {
+    isForge
+  } else {
+    null
+  }
+}
+```
+In this case the expression should return `true` or `false` if the expression is valid and `null` if it doesn't match.  
+The null return is **especially important**. The parser goes through a list of defined expressions until one doesn't return a null. If null is not returned by your expression it may prevent other from executing.
+
+### Full
+```kt
+import io.shcm.shsupercm.fabric.stonecutter.processor.expression.ExpressionResult
+
+val isForge = loom.isForgeLike
+// addExpressionFull(expr: (Boolean, String) -> ExpressionResult)
+stonecutter.addExpressionFull() { (prev, loader) ->
+  return if (loader == "fabric") {
+    ExpressionResult.of(!isForge)
+  } else if (loader == "forge") {
+    ExpressionResult.of(isForge)
+  } else {
+    ExpressionResult.INVALID
+  }
+}
+```
+In this example not a lot changes, but it allows more precise control, if you need. `ExpressionResult` is a more robust wrapper around `true`, `false` and `null`, but the main difference is the passed boolean parameter. It is the result of the previous block in the chain. It's used mainly for `else` clause (since for the parser `else` is also an expression, like any other), but you can do something with it, I suppose.
