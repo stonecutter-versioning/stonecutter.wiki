@@ -1,5 +1,3 @@
-# Setup
-
 ## Importing the plugin
 In your `settings.gradle` include following fields:
 ```gradle
