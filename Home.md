@@ -53,3 +53,21 @@ if (stonecutter.current.isActive) { // run configs for non-active version would 
     }
 }
 ```
+
+# Plugin config
+Applied to `stonecutter.gradle` file.
+## Chiseled tasks
+Chiseled tasks run in parallel for all versions. Example of a chiseled build task:
+```gradle
+stonecutter.registerChiseled tasks.register("chiseledBuild", stonecutter.chiseled) {
+    setGroup "build"
+
+    ofTask "build"
+}
+```
+
+## Sync properties
+Enabled by setting `stonecutter.syncProperties true`. (Disabled by default)
+
+Reads `gradle.properties` file in the root project, listing all properties with value `VERSIONED`.  
+Each listed property is added to subprojects' `gradle.properties` if not already there.
