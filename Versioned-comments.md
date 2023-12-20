@@ -1,8 +1,5 @@
-> [!CAUTION]
-> Comment syntax of this fork is NOT compatible with the original.
-
 > [!WARNING]
-> Expression blocks can't be nested and in Kotlin can't contain any documentation or multi-line comments, due to the Kotlin compiler.
+> Expression blocks can't be nested and can't contain any documentation or multi-line comments, due to the Java/Kotlin compiler.
 
 # Expression blocks
 Each expression should start with `/*?` and end with `*/` forming a closed comment. You can have spaces around the condition.  
