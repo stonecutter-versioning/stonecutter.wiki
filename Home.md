@@ -16,7 +16,7 @@ pluginManagement {
 }
 
 plugins {
-	id "dev.kikugie.stonecutter" version "0.2.+"
+	id "dev.kikugie.stonecutter" version "0.3.+"
 }
 
 stonecutter {
